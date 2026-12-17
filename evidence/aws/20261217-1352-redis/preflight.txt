@@ -1,0 +1,17 @@
+Preflight against http://<alb-dns>  (2026-12-17T13:52:29-0500)
+  [PASS] GET /health 200  ({"status":"ok"})
+  [PASS] GET /ready 200  ({"status": "ready", "inference": "ok", "capacity_check": "ok"})
+  [PASS] capacity_check ok (gateway slots == llama-server slots, same ctx)
+  config: slots=4 ctx/slot=2048 max_out=512 quota=standard diag=public safety=off
+  [PASS] gateway slots == 4
+  [PASS] drained before testing (no reservations, no busy/queued slots)  (reserved=0 busy=0.0 queued=0.0)
+  [PASS] /metrics inference sample fresh  (age 0.4s)
+  [PASS] class TA request -> 200  (status 200 in 10.2s)
+  [PASS] starter JSON fields and types
+  [PASS] real answer: non-empty, not blocked, tokens > 0  (126 tokens, ttft 183.2 ms, 12.56 tok/s)
+  [PASS] Cache-Control: no-store
+  [PASS] SSE: deltas then exactly one terminal `done`  (40 deltas, terminal=['done'])
+  [PASS] /debug/slots closed (404)
+  [PASS] /debug/config closed (404)
+
+READY: 13 of 13 checks passed

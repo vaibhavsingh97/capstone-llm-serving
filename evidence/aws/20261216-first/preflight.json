@@ -1,0 +1,82 @@
+{
+  "url_kind": "public-alb",
+  "at": "2026-12-16T18:34:21-0500",
+  "ready": true,
+  "results": [
+    {
+      "check": "GET /health 200",
+      "ok": true,
+      "detail": "{\"status\":\"ok\"}"
+    },
+    {
+      "check": "GET /ready 200",
+      "ok": true,
+      "detail": "{\"status\": \"ready\", \"inference\": \"ok\", \"capacity_check\": \"ok\"}"
+    },
+    {
+      "check": "capacity_check ok (gateway slots == llama-server slots, same ctx)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "gateway slots == 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "drained before testing (no reservations, no busy/queued slots)",
+      "ok": true,
+      "detail": "reserved=0 busy=0.0 queued=0.0"
+    },
+    {
+      "check": "/metrics inference sample fresh",
+      "ok": true,
+      "detail": "age 2.0s"
+    },
+    {
+      "check": "class TA request -> 200",
+      "ok": true,
+      "detail": "status 200 in 11.5s"
+    },
+    {
+      "check": "starter JSON fields and types",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "real answer: non-empty, not blocked, tokens > 0",
+      "ok": true,
+      "detail": "132 tokens, ttft 1489.2 ms, 13.41 tok/s"
+    },
+    {
+      "check": "Cache-Control: no-store",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "SSE: deltas then exactly one terminal `done`",
+      "ok": true,
+      "detail": "40 deltas, terminal=['done']"
+    },
+    {
+      "check": "/debug/slots closed (404)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "/debug/config closed (404)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "config": {
+    "slots": 4,
+    "context_per_slot": 2048,
+    "max_output_tokens": 512,
+    "default_max_tokens": 256,
+    "inference_read_timeout_s": 60.0,
+    "safety_mode": "off",
+    "diagnostic_mode": "public",
+    "enable_thinking": false
+  }
+}

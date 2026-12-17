@@ -1,0 +1,15 @@
+before: {"answered_by": "gw-dcf72de7", "mode": "redis", "seats": "0/4", "gateways_heard": 2, "per_gateway": {"gw-a693cfb8": {"completed": 1, "rejected": {}}, "gw-dcf72de7": {"completed": 1, "rejected": {}}}, "fanout": {"channel": "littles:outcomes", "published": 1, "received": 2, "errors": 0}, "seat_store_errors": 0, "drained": true}
+during: {"answered_by": "gw-dcf72de7", "mode": "redis", "seats": "4/4", "gateways_heard": 2, "per_gateway": {"gw-a693cfb8": {"completed": 1, "rejected": {"capacity_full": 3}}, "gw-dcf72de7": {"completed": 1, "rejected": {"capacity_full": 1}}}, "fanout": {"channel": "littles:outcomes", "published": 2, "received": 6, "errors": 0}, "seat_store_errors": 0, "drained": false}
+during: {"answered_by": "gw-a693cfb8", "mode": "redis", "seats": "4/4", "gateways_heard": 2, "per_gateway": {"gw-a693cfb8": {"completed": 1, "rejected": {"capacity_full": 3}}, "gw-dcf72de7": {"completed": 1, "rejected": {"capacity_full": 1}}}, "fanout": {"channel": "littles:outcomes", "published": 4, "received": 6, "errors": 0}, "seat_store_errors": 0, "drained": false}
+{"req": 1, "status": 200, "ms": 22531, "error": null, "retry_after": null}
+{"req": 2, "status": 429, "ms": 78, "error": "capacity_full", "retry_after": "4"}
+{"req": 3, "status": 200, "ms": 29473, "error": null, "retry_after": null}
+{"req": 4, "status": 429, "ms": 77, "error": "capacity_full", "retry_after": "4"}
+{"req": 5, "status": 200, "ms": 16203, "error": null, "retry_after": null}
+{"req": 6, "status": 200, "ms": 28978, "error": null, "retry_after": null}
+{"req": 7, "status": 429, "ms": 77, "error": "capacity_full", "retry_after": "4"}
+{"req": 8, "status": 429, "ms": 78, "error": "capacity_full", "retry_after": "4"}
+admitted across the cluster: 4  capacity_full: 4  other: 0
+after: {"answered_by": "gw-dcf72de7", "mode": "redis", "seats": "0/4", "gateways_heard": 2, "per_gateway": {"gw-a693cfb8": {"completed": 3, "rejected": {"capacity_full": 3}}, "gw-dcf72de7": {"completed": 3, "rejected": {"capacity_full": 1}}}, "fanout": {"channel": "littles:outcomes", "published": 4, "received": 10, "errors": 0}, "seat_store_errors": 0, "drained": true}
+after: {"answered_by": "gw-a693cfb8", "mode": "redis", "seats": "0/4", "gateways_heard": 2, "per_gateway": {"gw-a693cfb8": {"completed": 3, "rejected": {"capacity_full": 3}}, "gw-dcf72de7": {"completed": 3, "rejected": {"capacity_full": 1}}}, "fanout": {"channel": "littles:outcomes", "published": 6, "received": 10, "errors": 0}, "seat_store_errors": 0, "drained": true}
+after: {"answered_by": "gw-dcf72de7", "mode": "redis", "seats": "0/4", "gateways_heard": 2, "per_gateway": {"gw-a693cfb8": {"completed": 3, "rejected": {"capacity_full": 3}}, "gw-dcf72de7": {"completed": 3, "rejected": {"capacity_full": 1}}}, "fanout": {"channel": "littles:outcomes", "published": 4, "received": 10, "errors": 0}, "seat_store_errors": 0, "drained": true}

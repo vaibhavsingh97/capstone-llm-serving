@@ -1,0 +1,19 @@
+# CloudWatch 2026-12-17T03:42:00Z .. 2026-12-17T03:52:03Z (60 s datapoints summed / max over the window: preflight, measure, containment, collapse, recovery)
+EMF Admitted: 35.0
+EMF Completed: 34.0
+EMF Aborted: 1.0
+EMF RejectedCapacity: 7.0
+EMF RejectedRateLimit: None
+EMF UpstreamErrors: None
+EMF SafetyBlocks: None
+EMF SlotsBusy max: 4.0
+EMF RequestsQueued max: 0.0
+EMF GatewayReservations max: 4.0
+public ALB HTTPCode_Target_2XX_Count: 46.0
+public ALB HTTPCode_Target_4XX_Count: 9.0
+public ALB HTTPCode_ELB_504_Count: None
+public ALB HTTPCode_ELB_502_Count: None
+public ALB HTTPCode_Target_5XX_Count: None
+internal ALB HTTPCode_ELB_504_Count: None
+internal ALB HTTPCode_ELB_502_Count: None
+EMF TTFTms (whole window, one period): SampleCount 35, p50 343.0 ms, Maximum 2709.5 ms

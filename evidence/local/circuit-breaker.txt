@@ -1,0 +1,10 @@
+# Circuit breaker, local real-process check 2026-12-17T03:18:04Z
+# gateway (this repo) with INFERENCE_URL=http://127.0.0.1:9 (nothing listening): real connection refusals
+request 1 -> HTTP 503 in 0.004733s  upstream_unavailable circuit=None  Retry-After: 
+request 2 -> HTTP 503 in 0.002352s  upstream_unavailable circuit=None  Retry-After: 
+request 3 -> HTTP 503 in 0.001956s  upstream_unavailable circuit=None  Retry-After: 
+request 4 -> HTTP 503 in 0.000952s  upstream_unavailable circuit=open  Retry-After: 10
+request 5 -> HTTP 503 in 0.001001s  upstream_unavailable circuit=open  Retry-After: 10
+# /metrics gateway.breaker and counters.rejected.circuit_open:
+{"state": "open", "threshold": 3, "open_s": 10.0, "consecutive_failures": 0, "opens": 1, "short_circuited": 2}
+circuit_open = 2  reservations_in_use = 0

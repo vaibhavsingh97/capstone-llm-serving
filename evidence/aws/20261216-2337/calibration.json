@@ -1,0 +1,72 @@
+{
+  "derived": {
+    "S": 4,
+    "max_tokens": 200,
+    "n_single": 3,
+    "n_full": 4,
+    "single_tps_median": 13.42,
+    "single_wall_median": 15.131748676300049,
+    "single_ttft_median_ms": 182.0,
+    "full_tps_median": 5.13,
+    "full_ttft_median_ms": 613.4,
+    "full_ttft_max_ms": 619.5,
+    "W_mean": 39.675941467285156,
+    "W_median": 39.72840344905853,
+    "T": 800,
+    "batch_wall": 39.73264694213867,
+    "aggregate_tps": 20.13457601163631,
+    "mean_output_tokens": 200.0,
+    "capacity_mean": 0.10081676330978068,
+    "capacity_median": 0.10068363318775123,
+    "capacity_tokens": 0.10067288005818155,
+    "r_cons": 0.10067288005818155,
+    "scaling_efficiency": 0.3750852461184111
+  },
+  "phases": {
+    "contain_duration": 240,
+    "contain_count": 10,
+    "contain_rate": 0.041666666666666664,
+    "collapse_duration": 60,
+    "collapse_count": 16,
+    "collapse_rate": 0.26666666666666666,
+    "contain_frac_actual": 0.4138817389806111,
+    "collapse_mult_actual": 2.648843129475911,
+    "contain_L": 1.653164227803548,
+    "collapse_slots_needed": 10.580251057942709,
+    "collapse_expected_completions": 10
+  },
+  "checks": [
+    [
+      "containment arrivalCount >= 6",
+      true
+    ],
+    [
+      "containment rate <= 50% of conservative capacity",
+      true
+    ],
+    [
+      "containment rate >= 30% of conservative capacity",
+      true
+    ],
+    [
+      "collapse rate >= 2x conservative capacity",
+      true
+    ],
+    [
+      "collapse rate <= 3.2x conservative capacity",
+      true
+    ],
+    [
+      "capacity estimates agree within 25%",
+      true
+    ],
+    [
+      "arithmetic: capacity_mean == S / W_mean",
+      true
+    ],
+    [
+      "arithmetic: aggregate == T / batch_wall",
+      true
+    ]
+  ]
+}

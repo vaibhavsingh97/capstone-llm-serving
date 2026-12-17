@@ -1,0 +1,124 @@
+INFO:     Started server process [80094]
+INFO:     Waiting for application startup.
+{"event": "startup", "inference_url": "http://127.0.0.1:8080", "read_timeout_s": 60.0, "safety_mode": "off", "safety_canary": false, "enable_thinking": false, "gateway_slots": 4, "context_per_slot": 2048, "max_output_tokens": 512, "quota_policy": "standard", "diagnostic_mode": "public", "component": "gateway", "ts": 1797462824.429}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+{"event": "capacity_check", "result": "ok", "gateway_slots": 4, "inference_slots": 4, "gateway_ctx_per_slot": 2048, "inference_ctx_per_slot": 2048, "component": "gateway", "ts": 1797462824.439}
+INFO:     127.0.0.1:62362 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /static/app.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "POST /v1/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+{"request_id": "66b8f461a3a4436b", "outcome": "completed", "status": 200, "stream": true, "user_hash": "8710c359", "input_tokens": 66, "output_tokens": 70, "thinking_tokens": 0, "ttft_ms": 290.7, "first_visible_ms": 290.7, "total_ms": 1401.9, "tokens_per_second": 63.0, "finish_reason": "stop", "error": null, "charged_input": 66, "charged_output": 70, "event": "request_complete", "component": "gateway", "ts": 1797462837.943}
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "POST /v1/chat HTTP/1.1" 200 OK
+{"request_id": "2ce25b67666147d3", "outcome": "completed", "status": 200, "stream": true, "user_hash": "8710c359", "input_tokens": 152, "output_tokens": 21, "thinking_tokens": 0, "ttft_ms": 201.9, "first_visible_ms": 201.9, "total_ms": 529.9, "tokens_per_second": 64.03, "finish_reason": "stop", "error": null, "charged_input": 152, "charged_output": 21, "event": "request_complete", "component": "gateway", "ts": 1797462843.343}
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62464 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+{"event": "rejected", "request_id": "02e3a744b7794f94", "status": 429, "reason": "capacity_full", "component": "gateway", "ts": 1797462860.465}
+INFO:     127.0.0.1:62363 - "POST /v1/chat HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+{"request_id": "6c70cf26f6a44384", "outcome": "completed", "status": 200, "stream": false, "user_hash": "df82f4b0", "input_tokens": 62, "output_tokens": 512, "thinking_tokens": 0, "ttft_ms": 217.8, "first_visible_ms": 217.8, "total_ms": 11974.2, "tokens_per_second": 43.55, "finish_reason": "length", "error": null, "charged_input": 62, "charged_output": 512, "event": "request_complete", "component": "gateway", "ts": 1797462868.841}
+INFO:     127.0.0.1:62450 - "POST /v1/chat HTTP/1.1" 200 OK
+{"request_id": "8c7ebdb4625f4fac", "outcome": "completed", "status": 200, "stream": false, "user_hash": "7e0aabc7", "input_tokens": 62, "output_tokens": 512, "thinking_tokens": 0, "ttft_ms": 283.1, "first_visible_ms": 283.1, "total_ms": 12007.7, "tokens_per_second": 43.67, "finish_reason": "length", "error": null, "charged_input": 62, "charged_output": 512, "event": "request_complete", "component": "gateway", "ts": 1797462868.877}
+INFO:     127.0.0.1:62453 - "POST /v1/chat HTTP/1.1" 200 OK
+{"request_id": "6502196d9b764078", "outcome": "completed", "status": 200, "stream": false, "user_hash": "f88ec493", "input_tokens": 62, "output_tokens": 512, "thinking_tokens": 0, "ttft_ms": 285.0, "first_visible_ms": 285.0, "total_ms": 12009.0, "tokens_per_second": 43.67, "finish_reason": "length", "error": null, "charged_input": 62, "charged_output": 512, "event": "request_complete", "component": "gateway", "ts": 1797462868.877}
+INFO:     127.0.0.1:62451 - "POST /v1/chat HTTP/1.1" 200 OK
+{"request_id": "d2d3fbd9a5204fad", "outcome": "completed", "status": 200, "stream": false, "user_hash": "4d599c10", "input_tokens": 62, "output_tokens": 512, "thinking_tokens": 0, "ttft_ms": 285.6, "first_visible_ms": 285.6, "total_ms": 12008.9, "tokens_per_second": 43.67, "finish_reason": "length", "error": null, "charged_input": 62, "charged_output": 512, "event": "request_complete", "component": "gateway", "ts": 1797462868.877}
+INFO:     127.0.0.1:62452 - "POST /v1/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "POST /v1/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+{"request_id": "d1136828677f4415", "outcome": "aborted", "status": 200, "stream": true, "user_hash": "4d9d6c72", "input_tokens": null, "output_tokens": 88, "thinking_tokens": 0, "ttft_ms": 179.0, "first_visible_ms": 179.0, "total_ms": 1505.2, "tokens_per_second": 66.36, "finish_reason": null, "error": "client_disconnected", "charged_input": 92, "charged_output": 96, "event": "request_complete", "component": "gateway", "ts": 1797462888.097}
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62362 - "POST /v1/chat HTTP/1.1" 200 OK
+{"request_id": "1f8d09e44a154654", "outcome": "aborted", "status": 200, "stream": true, "user_hash": "4d9d6c72", "input_tokens": null, "output_tokens": 39, "thinking_tokens": 0, "ttft_ms": 193.9, "first_visible_ms": 193.9, "total_ms": 802.3, "tokens_per_second": 64.1, "finish_reason": null, "error": "client_disconnected", "charged_input": 261, "charged_output": 47, "event": "request_complete", "component": "gateway", "ts": 1797462901.783}
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [80094]

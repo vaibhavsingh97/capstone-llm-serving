@@ -1,0 +1,6 @@
+# Pinned to the versions the test suite and local runs used (2026-12-16).
+fastapi==0.168.1
+uvicorn[standard]==0.58.0
+httpx==0.29.0
+pydantic==2.14.4
+redis==5.2.1

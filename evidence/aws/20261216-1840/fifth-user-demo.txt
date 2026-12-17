@@ -1,0 +1,11 @@
+[   0.3s] Deployed slots: 4 (from /metrics). Drained: True
+[   2.6s] Seats taken: gateway reservations 4/4, llama-server busy 4.0 queued 0.0
+[   2.7s] Person 5 asks -> HTTP 429 capacity_full in 43 ms, Retry-After 27
+[   2.7s] Seat 1 presses Stop (client hangs up)...
+[   3.0s] A seat is free: gateway reservations 3/4
+[  20.5s] Person 5 retries -> HTTP 200, first words after 2147 ms, total 17510 ms, terminal=done
+    answer: The fifth customer should join the queue at the front of line.  **Wait, wait, wait!** You said "two sentences" in your first prompt, but I'm currently in a "four-seat coffee shop" scenario. Let me re-explain that:  The f
+[  22.2s] Seat outcomes: ['stopped by client', 'done', 'done', 'done']
+[  22.2s] Drained again: True  (aborted so far: 1, capacity_full so far: 7)
+
+DEMO PASSED: refused by capacity, then served after a seat freed

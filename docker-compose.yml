@@ -1,0 +1,51 @@
+# Local development (Stage B). Mirrors the gateway settings cdk/stack.py sets on AWS.
+#
+# DEFAULT (recommended on Apple Silicon): run llama-server natively (Stage A),
+# and only the gateway in Docker:
+#   llama-server --model models/Qwen3.5-2B-Q4_K_M.gguf --host 127.0.0.1 --port 8080 \
+#     --parallel 4 --ctx-size 8192 --metrics --jinja \
+#     --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0.0 \
+#     --chat-template-kwargs '{"enable_thinking":false}'
+#   docker compose up --build
+#   open http://127.0.0.1:8000/
+#
+# SLOTS and CTX_TOTAL must match the native llama-server flags (--parallel,
+# --ctx-size). The gateway's admission capacity comes from SLOTS, as on AWS.
+#
+# FULL (everything in Docker, emulated amd64 on a Mac: VERY slow, use only to
+# check that the pinned inference image starts and serves the model):
+#   INFERENCE_URL=http://inference:8080 docker compose --profile full up --build
+#   The inference container publishes host port 8081 (8080 is the native server)
+#   and reads models/${MODEL_FILE} read-only.
+services:
+  gateway:
+    build: ./services/gateway
+    ports:
+      - "8000:8000"
+    environment:
+      INFERENCE_URL: "${INFERENCE_URL:-http://host.docker.internal:8080}"
+      INFERENCE_READ_TIMEOUT_S: "60"
+      GATEWAY_SLOTS: "${SLOTS:-4}"
+      INFERENCE_CTX: "${CTX_TOTAL:-8192}"
+      MAX_OUTPUT_TOKENS: "512"
+      QUOTA_POLICY: "${QUOTA_POLICY:-standard}"
+      DIAGNOSTIC_MODE: "${DIAGNOSTIC_MODE:-instructor}"   # local only; AWS default is public
+      SAFETY_MODE: "${SAFETY_MODE:-off}"
+      SAFETY_CANARY: "${SAFETY_CANARY:-false}"            # true only for Break Scenario D
+      ENABLE_THINKING: "false"
+      EMIT_METRICS: "false"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  inference:
+    profiles: ["full"]
+    build: ./services/inference
+    ports:
+      - "8081:8080"
+    environment:
+      MODEL_PATH: "/models/${MODEL_FILE:-Qwen3.5-2B-Q4_K_M.gguf}"
+      LLAMA_PARALLEL: "${SLOTS:-4}"
+      LLAMA_CTX: "${CTX_TOTAL:-8192}"
+      LLAMA_THREADS: "4"
+    volumes:
+      - ./models:/models:ro

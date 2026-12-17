@@ -1,0 +1,4 @@
+# Stage B (full profile): pinned AWS inference image under amd64 emulation on the Mac 2026-12-16T23:19:48Z
+# Emulated speed is NOT representative of Fargate; this only proves the image serves the model.
+content: A load balancer is a network device or software system that distributes incoming network traffic across multiple servers to ensure high availability, scalability, and fault tolerance.
+fingerprint b12973-59b716523 usage {'completion_tokens': 30, 'prompt_tokens': 22, 'total_tokens': 52, 'prompt_tokens_details': {'cached_tokens': 0}} gen tok/s 15.5

@@ -1,0 +1,31 @@
+INFO:     Started server process [63459]
+INFO:     Waiting for application startup.
+{"event": "startup", "inference_url": "http://127.0.0.1:8080", "read_timeout_s": 60.0, "safety_mode": "off", "enable_thinking": false, "component": "gateway", "ts": 1797462017.667}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+{"event": "request_complete", "status": 200, "user_id": "artillery", "stream": false, "output_tokens": 163, "thinking_tokens": 0, "ttft_ms": 353.7, "total_ms": 2813.7, "tokens_per_second": 66.26, "component": "gateway", "ts": 1797462022.03}
+INFO:     127.0.0.1:59223 - "POST /v1/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59244 - "GET /debug/metrics HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "user1", "stream": false, "output_tokens": 300, "thinking_tokens": 0, "ttft_ms": 310.0, "total_ms": 7167.9, "tokens_per_second": 43.74, "component": "gateway", "ts": 1797462029.211}
+INFO:     127.0.0.1:59227 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "user3", "stream": false, "output_tokens": 300, "thinking_tokens": 0, "ttft_ms": 400.6, "total_ms": 7227.6, "tokens_per_second": 43.94, "component": "gateway", "ts": 1797462029.273}
+INFO:     127.0.0.1:59229 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "user2", "stream": false, "output_tokens": 300, "thinking_tokens": 0, "ttft_ms": 402.3, "total_ms": 7229.4, "tokens_per_second": 43.94, "component": "gateway", "ts": 1797462029.273}
+INFO:     127.0.0.1:59228 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "user4", "stream": false, "output_tokens": 300, "thinking_tokens": 0, "ttft_ms": 461.3, "total_ms": 7298.1, "tokens_per_second": 43.88, "component": "gateway", "ts": 1797462029.343}
+INFO:     127.0.0.1:59230 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "user5", "stream": false, "output_tokens": 300, "thinking_tokens": 0, "ttft_ms": 7225.7, "total_ms": 14192.3, "tokens_per_second": 43.06, "component": "gateway", "ts": 1797462036.239}
+INFO:     127.0.0.1:59233 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "user8", "stream": false, "output_tokens": 300, "thinking_tokens": 0, "ttft_ms": 7293.6, "total_ms": 14222.3, "tokens_per_second": 43.3, "component": "gateway", "ts": 1797462036.272}
+INFO:     127.0.0.1:59237 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "user7", "stream": false, "output_tokens": 300, "thinking_tokens": 0, "ttft_ms": 7296.2, "total_ms": 14224.5, "tokens_per_second": 43.3, "component": "gateway", "ts": 1797462036.272}
+INFO:     127.0.0.1:59235 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "user6", "stream": false, "output_tokens": 300, "thinking_tokens": 0, "ttft_ms": 7357.9, "total_ms": 14236.6, "tokens_per_second": 43.61, "component": "gateway", "ts": 1797462036.286}
+INFO:     127.0.0.1:59238 - "POST /v1/chat HTTP/1.1" 200 OK
+{"event": "request_complete", "status": 200, "user_id": "x", "stream": false, "output_tokens": 1500, "thinking_tokens": 0, "ttft_ms": 57.3, "total_ms": 23203.1, "tokens_per_second": 64.81, "component": "gateway", "ts": 1797462059.501}
+INFO:     127.0.0.1:59286 - "POST /v1/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59371 - "GET /debug/slots HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [63459]

@@ -1,0 +1,259 @@
+--- _reference/pristine/capstone-llm-serving/cdk/stack.py	2026-12-05 16:22:19
++++ capstone-llm-serving/cdk/stack.py	2026-12-17 13:39:25
+@@ -20,10 +20,12 @@
+     Duration,
+     RemovalPolicy,
+     Stack,
++    Tags,
+     aws_cloudwatch as cw,
+     aws_ec2 as ec2,
+     aws_ecr_assets as ecr_assets,
+     aws_ecs as ecs,
++    aws_elasticache as elasticache,
+     aws_elasticloadbalancingv2 as elbv2,
+     aws_logs as logs,
+     aws_s3 as s3,
+@@ -53,27 +55,84 @@
+     # Gateway tier sizing and behavior
+     "gateway_cpu": "512",             # SPEC
+     "gateway_memory": "1024",         # SPEC
+-    "gateway_count": "1",             # SPEC
++    "gateway_count": "2",             # two gateways share the seats through Redis (gateway/shared.py)
+     "inference_read_timeout_s": "60", # SPEC: max silence between upstream chunks
+     "safety_mode": "off",             # SPEC: off | input | input_output
+     "enable_thinking": "false",       # SPEC: Qwen3.5 thinking mode (Break bonus)
+     # Network / lifecycle
+     "alb_idle_timeout_s": "60",       # SPEC: applies to BOTH ALBs
+     "health_grace_s": "240",          # SPEC: seconds before ECS trusts health checks
++    # Added by our team (docs/SPEC.md). The gateway's admission capacity is NOT
++    # a separate setting: it is inference_slots, the same value as LLAMA_PARALLEL.
++    "max_output_tokens": "512",       # SPEC: per-request max_tokens cap (class 512-token Scenario C fits)
++    "quota_policy": "standard",       # SPEC: off | standard | strict (token buckets, gateway/ratelimit.py)
++    "diagnostic_mode": "public",      # SPEC: public | instructor (raw /debug/slots and /debug/config)
++    "safety_canary": "false",         # SPEC: course canary in the system prompt (Scenario D only)
++    "redis": "true",                  # shared seats + outcome fan-out across gateways (ElastiCache)
++    "redis_node_type": "cache.t4g.micro",
+ }
+ 
++# Allowed values for the string SPEC settings (checked at synth time).
++CHOICES = {
++    "safety_mode": ("off", "input", "input_output", "normalized"),
++    "quota_policy": ("off", "standard", "strict"),
++    "diagnostic_mode": ("public", "instructor"),
++    "enable_thinking": ("true", "false"),
++    "safety_canary": ("true", "false"),
++    "redis": ("true", "false"),
++    "redis_node_type": ("cache.t4g.micro", "cache.t3.micro", "cache.t4g.small"),
++}
++# Integer SPEC settings: (minimum, maximum).
++INT_RANGES = {
++    "inference_cpu": (1024, 16384),
++    "inference_memory": (2048, 122880),
++    "inference_count": (0, 16),      # 16 x 4 vCPU = the account's 64 vCPU Fargate quota
++    "inference_slots": (1, 32),
++    "inference_ctx": (1024, 262144),
++    "inference_threads": (1, 16),
++    "gateway_cpu": (256, 4096),
++    "gateway_memory": (512, 30720),
++    "gateway_count": (1, 4),          # more than 1 needs redis=true: seats must be shared
++    "inference_read_timeout_s": (5, 900),
++    "alb_idle_timeout_s": (1, 4000),
++    "health_grace_s": (0, 1800),
++    "max_output_tokens": (1, 8192),
++}
+ 
++
+ class LlmServingStack(Stack):
+     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
+         super().__init__(scope, construct_id, **kwargs)
+ 
+         def ctx(name: str) -> str:
+             value = self.node.try_get_context(name)
+-            return str(value) if value is not None else DEFAULTS[name]
++            value = str(value) if value is not None else DEFAULTS[name]
++            if name in CHOICES and value not in CHOICES[name]:
++                raise ValueError("-c {}={} is not one of {}".format(name, value, CHOICES[name]))
++            return value
+ 
+         def ctx_int(name: str) -> int:
+-            return int(ctx(name))
++            raw = ctx(name)
++            try:
++                value = int(raw)
++            except ValueError:
++                raise ValueError("-c {}={} must be an integer".format(name, raw))
++            low, high = INT_RANGES.get(name, (None, None))
++            if low is not None and not low <= value <= high:
++                raise ValueError("-c {}={} is outside [{}, {}]".format(name, value, low, high))
++            return value
+ 
++        # Cross-checks between settings (each one is a mistake we could make on stage).
++        slots = ctx_int("inference_slots")
++        ctx_per_slot = ctx_int("inference_ctx") // slots
++        if ctx_per_slot < 512:
++            raise ValueError("inference_ctx / inference_slots = {} tokens per slot; need >= 512".format(ctx_per_slot))
++        if ctx_int("gateway_count") > 1 and ctx("redis") != "true":
++            raise ValueError("gateway_count > 1 needs -c redis=true: each gateway would count its own seats")
++        if ctx_int("max_output_tokens") > ctx_per_slot - 64:
++            raise ValueError("max_output_tokens {} leaves no room for a prompt in a {}-token slot".format(
++                ctx_int("max_output_tokens"), ctx_per_slot))
++
+         model_bucket_name = self.node.try_get_context("model_bucket")
+         model_key = self.node.try_get_context("model_key")
+         if not model_bucket_name or model_bucket_name.startswith("REPLACE"):
+@@ -85,6 +144,9 @@
+         # ------------------------------------------------------------------
+         # Network
+         # ------------------------------------------------------------------
++        # Cost allocation tag on every resource (suggested in the Week 12 cost appendix).
++        Tags.of(self).add("class", "info7375")
++
+         vpc = ec2.Vpc(self, "Vpc", max_azs=2, nat_gateways=1)
+         cluster = ecs.Cluster(self, "Cluster", vpc=vpc, container_insights=True)
+ 
+@@ -178,6 +240,9 @@
+             security_groups=[inf_sg],
+             enable_execute_command=True,
+             health_check_grace_period=Duration.seconds(ctx_int("health_grace_s")),
++            # Added: fail a broken deployment in minutes and roll back, instead of
++            # retrying a crashing task for up to 3 hours (CDK warning on synth).
++            circuit_breaker=ecs.DeploymentCircuitBreaker(rollback=True),
+         )
+ 
+         internal_alb = elbv2.ApplicationLoadBalancer(
+@@ -210,6 +275,10 @@
+                 unhealthy_threshold_count=3,
+             ),
+             deregistration_delay=Duration.seconds(30),
++            # Added for scale-out (inference_count > 1): send each request to the
++            # task with the fewest requests in flight, i.e. the one with free
++            # slots, instead of round robin. Same behaviour with one task.
++            load_balancing_algorithm_type=elbv2.TargetGroupLoadBalancingAlgorithmType.LEAST_OUTSTANDING_REQUESTS,
+         )
+ 
+         # ------------------------------------------------------------------
+@@ -222,7 +291,7 @@
+             memory_limit_mib=ctx_int("gateway_memory"),
+             runtime_platform=x86,
+         )
+-        gw_task.add_container(
++        gw_container = gw_task.add_container(
+             "Gateway",
+             image=image_for("Gateway"),
+             essential=True,
+@@ -232,7 +301,20 @@
+                 "SAFETY_MODE": ctx("safety_mode"),
+                 "ENABLE_THINKING": ctx("enable_thinking"),
+                 "METRIC_NAMESPACE": METRIC_NAMESPACE,
+-                "EXPOSE_DEBUG": "true",
++                # Was EXPOSE_DEBUG=true; raw slot data is now opt-in (instructor mode).
++                "DIAGNOSTIC_MODE": ctx("diagnostic_mode"),
++                # Same context values as the Inference container's LLAMA_PARALLEL
++                # and LLAMA_CTX above, so admission capacity cannot drift from slots.
++                "GATEWAY_SLOTS": ctx("inference_slots"),
++                "INFERENCE_CTX": ctx("inference_ctx"),
++                # Scale-out: admission capacity = slots per task x inference tasks.
++                "INFERENCE_TASKS": ctx("inference_count"),
++                "MAX_OUTPUT_TOKENS": ctx("max_output_tokens"),
++                "QUOTA_POLICY": ctx("quota_policy"),
++                "SAFETY_CANARY": ctx("safety_canary"),
++                "MODEL_LABEL": "{} on llama.cpp (Fargate CPU)".format(
++                    os.path.splitext(os.path.basename(model_key))[0]
++                ),
+             },
+             port_mappings=[ecs.PortMapping(container_port=8000)],
+             logging=ecs.LogDrivers.aws_logs(stream_prefix="gateway", log_group=log_group("Gateway")),
+@@ -240,6 +322,33 @@
+         gw_sg = ec2.SecurityGroup(
+             self, "GatewaySg", vpc=vpc, description="Gateway tasks", allow_all_outbound=True
+         )
++
++        # Shared state for several gateways: one small Redis node in the private
++        # subnets, reachable only from the gateway security group. It holds the
++        # seat leases (atomic Lua script) and carries the outcome fan-out channel.
++        if ctx("redis") == "true":
++            redis_sg = ec2.SecurityGroup(
++                self, "RedisSg", vpc=vpc, description="Seat store (Redis)", allow_all_outbound=False
++            )
++            redis_sg.add_ingress_rule(gw_sg, ec2.Port.tcp(6379), "Gateways to the seat store")
++            redis_subnets = elasticache.CfnSubnetGroup(
++                self,
++                "RedisSubnets",
++                description="Private subnets for the seat store",
++                subnet_ids=vpc.select_subnets(subnet_type=ec2.SubnetType.PRIVATE_WITH_EGRESS).subnet_ids,
++            )
++            redis = elasticache.CfnCacheCluster(
++                self,
++                "SeatStore",
++                engine="redis",
++                cache_node_type=ctx("redis_node_type"),
++                num_cache_nodes=1,
++                cache_subnet_group_name=redis_subnets.ref,
++                vpc_security_group_ids=[redis_sg.security_group_id],
++            )
++            gw_container.add_environment(
++                "REDIS_URL", "redis://{}:{}".format(redis.attr_redis_endpoint_address, redis.attr_redis_endpoint_port)
++            )
+         gw_service = ecs.FargateService(
+             self,
+             "GatewayService",
+@@ -249,6 +358,7 @@
+             security_groups=[gw_sg],
+             enable_execute_command=True,
+             health_check_grace_period=Duration.seconds(60),
++            circuit_breaker=ecs.DeploymentCircuitBreaker(rollback=True),
+         )
+         internal_alb.connections.allow_from(
+             gw_sg, ec2.Port.tcp(8080), "Gateway to internal ALB"
+@@ -303,6 +413,7 @@
+                 left=[
+                     llm_metric("SlotsBusy", "Maximum", "slots busy"),
+                     llm_metric("RequestsQueued", "Maximum", "requests queued in llama-server"),
++                    llm_metric("GatewayReservations", "Maximum", "gateway reservations (admission)"),
+                 ],
+                 width=12,
+             ),
+@@ -327,14 +438,43 @@
+                 left=[
+                     llm_metric("SafetyBlocks", "Sum", "safety blocks"),
+                     llm_metric("UpstreamErrors", "Sum", "upstream errors"),
++                    llm_metric("UpstreamTimeouts", "Sum", "upstream read timeouts"),
+                     alb_metric(public_alb, "HTTPCode_ELB_504_Count", "Sum", "public ALB 504"),
+                     alb_metric(public_alb, "HTTPCode_ELB_502_Count", "Sum", "public ALB 502"),
++                    alb_metric(internal_alb, "HTTPCode_ELB_504_Count", "Sum", "internal ALB 504"),
++                    alb_metric(internal_alb, "HTTPCode_ELB_502_Count", "Sum", "internal ALB 502"),
+                 ],
+                 width=12,
+             ),
+         )
++        # Added: the admission story. A 429 is a decision, an ALB 504 is an accident.
+         dashboard.add_widgets(
+             cw.GraphWidget(
++                title="429s by cause (admission and quota)",
++                left=[
++                    llm_metric("RejectedCapacity", "Sum", "429 capacity_full"),
++                    llm_metric("RejectedRateLimit", "Sum", "429 rate_limited"),
++                    llm_metric("InvalidRequests", "Sum", "400/413 invalid"),
++                ],
++                width=8,
++            ),
++            cw.GraphWidget(
++                title="Admitted vs completed vs aborted",
++                left=[
++                    llm_metric("Admitted", "Sum", "admitted"),
++                    llm_metric("Completed", "Sum", "completed answers"),
++                    llm_metric("Aborted", "Sum", "aborted (client left)"),
++                ],
++                width=8,
++            ),
++            cw.GraphWidget(
++                title="Aggregate output tokens per minute (all requests)",
++                left=[llm_metric("OutputTokens", "Sum", "output tokens / min")],
++                width=8,
++            ),
++        )
++        dashboard.add_widgets(
++            cw.GraphWidget(
+                 title="ALB target response time p99 (s)",
+                 left=[
+                     alb_metric(public_alb, "TargetResponseTime", "p99", "public ALB (gateway)"),

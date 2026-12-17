@@ -1,0 +1,96 @@
+{
+  "started_at": "2026-12-16T21:41:21-0500",
+  "target_kind": "public-alb",
+  "slots": 4,
+  "max_tokens": 200,
+  "repeats": 3,
+  "single": [
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 15.14082384109497,
+      "tokens": 200,
+      "ttft_ms": 164.4,
+      "tps": 13.42,
+      "total_ms": 15067.7,
+      "blocked": false,
+      "text_chars": 829,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 15.360651731491089,
+      "tokens": 200,
+      "ttft_ms": 187.1,
+      "tps": 13.22,
+      "total_ms": 15314.0,
+      "blocked": false,
+      "text_chars": 803,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 15.109730005264282,
+      "tokens": 200,
+      "ttft_ms": 182.4,
+      "tps": 13.43,
+      "total_ms": 15068.9,
+      "blocked": false,
+      "text_chars": 823,
+      "finish_reason": "length"
+    }
+  ],
+  "full": [
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 39.83737111091614,
+      "tokens": 200,
+      "ttft_ms": 195.4,
+      "tps": 5.05,
+      "total_ms": 39779.3,
+      "blocked": false,
+      "text_chars": 790,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 40.02196907997131,
+      "tokens": 200,
+      "ttft_ms": 700.0,
+      "tps": 5.1,
+      "total_ms": 39917.8,
+      "blocked": false,
+      "text_chars": 805,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 40.01867485046387,
+      "tokens": 200,
+      "ttft_ms": 702.0,
+      "tps": 5.1,
+      "total_ms": 39918.4,
+      "blocked": false,
+      "text_chars": 831,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 40.02091407775879,
+      "tokens": 200,
+      "ttft_ms": 694.1,
+      "tps": 5.1,
+      "total_ms": 39913.1,
+      "blocked": false,
+      "text_chars": 840,
+      "finish_reason": "length"
+    }
+  ],
+  "full_batch_wall_s": 40.02372980117798
+}

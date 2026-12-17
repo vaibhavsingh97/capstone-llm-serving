@@ -1,0 +1,62 @@
+# Stage A native llama-server checks 2026-12-16T22:59:42Z
+# NOTE: /usr/bin/curl used explicitly (interactive shell aliases curl to curlie)
+## host
+Apple M3 Pro
+macOS 27.3
+version: 1.1.1 (build 12977, commit 1579b0254)
+model sha256 aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223 bytes 1280835840 source unsloth/Qwen3.5-2B-GGUF@f6d5376be1edb4d416d56da11e5397a961aca8ae
+## health
+HTTP/1.1 200 OK
+{"status":"ok"}
+## chat, no per-request thinking flag (server default)
+content: A load balancer is a server that distributes incoming network traffic across multiple backend servers to ensure high availability, scalability, and fault tolerance for a web application.
+reasoning_content present: False
+finish stop usage {'completion_tokens': 32, 'prompt_tokens': 22, 'total_tokens': 54, 'prompt_tokens_details': {'cached_tokens': 18}} fingerprint b12977-1579b0254
+timings {'cache_n': 18, 'prompt_n': 4, 'prompt_ms': 70.2, 'prompt_per_token_ms': 17.5, 'prompt_per_second': 57.0, 'predicted_n': 32, 'predicted_ms': 495.5, 'predicted_per_token_ms': 16.0, 'predicted_per_second': 62.6}
+## chat with request-level enable_thinking=true (Scenario F override)
+content len 0 reasoning len 208 finish length
+## streaming (last 3 frames)
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":" Five"}}],"created":1797461984,"id":"chatcmpl-b8VLRlxcxMcCDc4TBSsFSQJx89ePqGVN","model":"models/Qwen3.5-2B-Q4_K_M.gguf","system_fingerprint":"b12977-1579b0254","object":"chat.completion.chunk"}
+data: {"choices":[{"finish_reason":"stop","index":0,"delta":{}}],"created":1797461984,"id":"chatcmpl-b8VLRlxcxMcCDc4TBSsFSQJx89ePqGVN","model":"models/Qwen3.5-2B-Q4_K_M.gguf","system_fingerprint":"b12977-1579b0254","object":"chat.completion.chunk","timings":{"cache_n":12,"prompt_n":4,"prompt_ms":22.94,"prompt_per_token_ms":5.735,"prompt_per_second":174.36791630340016,"predicted_n":28,"predicted_ms
+data: [DONE]
+## metrics names the gateway reads
+llamacpp:prompt_tokens_total 48
+llamacpp:prompt_tokens_cached_total 48
+llamacpp:prompt_seconds_total 0.868927
+llamacpp:tokens_predicted_total 166
+llamacpp:tokens_predicted_seconds_total 2.48903
+llamacpp:n_decode_total 168
+llamacpp:n_tokens_max 79
+llamacpp:spec_decode_num_draft_tokens_total 0
+llamacpp:spec_decode_num_accepted_tokens_total 0
+llamacpp:spec_decode_num_drafts_total 0
+llamacpp:prompt_tokens_seconds 93.5462
+llamacpp:predicted_tokens_seconds 65.7169
+llamacpp:requests_processing 0
+llamacpp:requests_deferred 0
+llamacpp:n_busy_slots_per_decode 1
+## slots
+0 idle n_ctx 2048
+1 idle n_ctx 2048
+2 idle n_ctx 2048
+3 idle n_ctx 2048
+## props
+total_slots 4 build b12977-1579b0254 n_ctx 2048
+## acceleration (startup log)
+0.07.364.488 I cmn          init: llama threadpool init, n_threads = 5
+## concurrency: 6 requests at once, max_tokens 200, metrics sampled at +1s
+llamacpp:requests_processing 4
+llamacpp:requests_deferred 2
+busy busy busy busy
+req1 200 4.713630s
+req4 200 4.713695s
+req2 200 4.711550s
+req5 200 4.711785s
+req3 200 8.560759s
+req6 200 8.560654s
+## after drain
+llamacpp:requests_processing 0
+llamacpp:requests_deferred 0
+## apply-template + tokenize (exact rendered prompt count)
+{"prompt":"<|im_start|>system\nYou are concise.<|im_end|>\n<|im_start|>user\nExplain what a load balancer does in three short paragraphs.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"}
+'<|im_start|>system\nYou are concise.<|im_end|>\n<|im_start|>user\nExplain what a load balancer does in three short paragraphs.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'

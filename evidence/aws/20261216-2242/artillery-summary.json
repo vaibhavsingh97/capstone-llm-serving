@@ -1,0 +1,67 @@
+[
+  {
+    "file": "evidence/aws/20261216-2242/containment.json",
+    "requests": 10,
+    "responses": 10,
+    "vusers_created": 10,
+    "vusers_failed": 0,
+    "status_codes": {
+      "200": 10
+    },
+    "transport_errors": {},
+    "latency_ms_all": {
+      "min": 5712,
+      "median": 8186.6,
+      "p95": 12711.5,
+      "p99": 12711.5,
+      "max": 14862
+    },
+    "latency_ms_2xx": {
+      "min": 5712,
+      "median": 8186.6,
+      "p95": 12711.5,
+      "p99": 12711.5,
+      "max": 14862
+    },
+    "latency_ms_4xx": null,
+    "latency_ms_5xx": null,
+    "span_s": 230.9,
+    "goodput_answers_per_s": 0.0433
+  },
+  {
+    "file": "evidence/aws/20261216-2242/collapse.json",
+    "requests": 15,
+    "responses": 15,
+    "vusers_created": 15,
+    "vusers_failed": 0,
+    "status_codes": {
+      "429": 6,
+      "200": 9
+    },
+    "transport_errors": {},
+    "latency_ms_all": {
+      "min": 33,
+      "median": 17859.2,
+      "p95": 38960.5,
+      "p99": 38960.5,
+      "max": 39471
+    },
+    "latency_ms_2xx": {
+      "min": 16941,
+      "median": 24594.7,
+      "p95": 38960.5,
+      "p99": 38960.5,
+      "max": 39471
+    },
+    "latency_ms_4xx": {
+      "min": 33,
+      "median": 41.7,
+      "p95": 43.4,
+      "p99": 43.4,
+      "max": 93
+    },
+    "latency_ms_5xx": null,
+    "span_s": 80.8,
+    "goodput_answers_per_s": 0.1114
+  }
+]

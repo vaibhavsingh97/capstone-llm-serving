@@ -1,0 +1,3 @@
+2026-12-17T19:17:11Z
+drained before collapse: True
+drained after collapse: True at 2026-12-17T19:22:42Z

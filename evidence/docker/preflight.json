@@ -1,0 +1,67 @@
+{
+  "url_kind": "local",
+  "at": "2026-12-16T18:17:45-0500",
+  "ready": true,
+  "results": [
+    {
+      "check": "GET /health 200",
+      "ok": true,
+      "detail": "{\"status\":\"ok\"}"
+    },
+    {
+      "check": "GET /ready 200",
+      "ok": true,
+      "detail": "{\"status\": \"ready\", \"inference\": \"ok\", \"capacity_check\": \"ok\"}"
+    },
+    {
+      "check": "capacity_check ok (gateway slots == llama-server slots, same ctx)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "drained before testing (no reservations, no busy/queued slots)",
+      "ok": true,
+      "detail": "reserved=0 busy=0.0 queued=0.0"
+    },
+    {
+      "check": "/metrics inference sample fresh",
+      "ok": true,
+      "detail": "age 0.0s"
+    },
+    {
+      "check": "class TA request -> 200",
+      "ok": true,
+      "detail": "status 200 in 2.1s"
+    },
+    {
+      "check": "starter JSON fields and types",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "real answer: non-empty, not blocked, tokens > 0",
+      "ok": true,
+      "detail": "130 tokens, ttft 56.5 ms, 64.69 tok/s"
+    },
+    {
+      "check": "Cache-Control: no-store",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "SSE: deltas then exactly one terminal `done`",
+      "ok": true,
+      "detail": "40 deltas, terminal=['done']"
+    }
+  ],
+  "config": {
+    "slots": 4,
+    "context_per_slot": 2048,
+    "max_output_tokens": 512,
+    "default_max_tokens": 256,
+    "inference_read_timeout_s": 60.0,
+    "safety_mode": "off",
+    "diagnostic_mode": "instructor",
+    "enable_thinking": false
+  }
+}

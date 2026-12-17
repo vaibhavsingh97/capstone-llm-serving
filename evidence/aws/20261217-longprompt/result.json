@@ -1,0 +1,274 @@
+{
+  "records": [
+    {
+      "tag": "single",
+      "status": 200,
+      "headers_s": 0.05,
+      "retry_after": null,
+      "first_delta_s": 31.81,
+      "terminal": "done",
+      "input_tokens": 1821,
+      "output_tokens": 52,
+      "ttft_ms": 31760.9,
+      "total_ms": 36039.0,
+      "finish_reason": "stop",
+      "client_total_s": 36.17
+    },
+    {
+      "tag": "c3",
+      "status": 200,
+      "headers_s": 0.11,
+      "retry_after": null,
+      "exception": "RemoteProtocolError",
+      "client_total_s": 60.09
+    },
+    {
+      "tag": "c2",
+      "status": 200,
+      "headers_s": 0.11,
+      "retry_after": null,
+      "exception": "RemoteProtocolError",
+      "client_total_s": 60.09
+    },
+    {
+      "tag": "c4",
+      "status": 200,
+      "headers_s": 0.12,
+      "retry_after": null,
+      "exception": "RemoteProtocolError",
+      "client_total_s": 60.1
+    },
+    {
+      "tag": "c1",
+      "status": 200,
+      "headers_s": 0.05,
+      "retry_after": null,
+      "first_delta_s": 0.25,
+      "terminal": "done",
+      "input_tokens": 1821,
+      "output_tokens": 64,
+      "ttft_ms": 195.1,
+      "total_ms": 78638.4,
+      "finish_reason": "length",
+      "client_total_s": 78.69
+    }
+  ],
+  "metrics_before": {
+    "service": "gateway",
+    "model": "Qwen3.5-2B-Q4_K_M on llama.cpp (Fargate CPU)",
+    "config": {
+      "slots": 4,
+      "slots_per_task": 4,
+      "inference_tasks": 1,
+      "context_per_slot": 2048,
+      "max_output_tokens": 512,
+      "default_max_tokens": 256,
+      "inference_read_timeout_s": 60.0,
+      "safety_mode": "off",
+      "diagnostic_mode": "public",
+      "enable_thinking": false
+    },
+    "quota": {
+      "policy": "standard",
+      "per_label": {
+        "rpm": 30,
+        "itpm": 10000,
+        "otpm": 3000,
+        "concurrency": 4
+      },
+      "global": {
+        "rpm": 120,
+        "itpm": 15000,
+        "otpm": 0
+      },
+      "tracked_labels": 7,
+      "max_labels": 10000,
+      "evictions": 0
+    },
+    "gateway": {
+      "reservations_in_use": 0,
+      "capacity": 4,
+      "oldest_reservation_age_s": null,
+      "leases_reaped": 0,
+      "breaker": {
+        "state": "closed",
+        "threshold": 3,
+        "open_s": 10.0,
+        "consecutive_failures": 0,
+        "opens": 0,
+        "short_circuited": 0
+      }
+    },
+    "inference": {
+      "sample_age_s": 0.0,
+      "stale": false,
+      "slots_busy": 0.0,
+      "requests_deferred": 0.0,
+      "slots": [
+        {
+          "id": 0,
+          "busy": false
+        },
+        {
+          "id": 1,
+          "busy": false
+        },
+        {
+          "id": 2,
+          "busy": false
+        },
+        {
+          "id": 3,
+          "busy": false
+        }
+      ],
+      "sampled_from": "the inference task",
+      "reported_total_slots": 4,
+      "reported_ctx_per_slot": 2048,
+      "build": "b12973-59b716523",
+      "capacity_check": "ok"
+    },
+    "drained": true,
+    "counters": {
+      "admitted": 51,
+      "completed": 48,
+      "aborted": 3,
+      "blocked_output": 0,
+      "upstream_errors": 0,
+      "timeouts": 0,
+      "rejected": {
+        "capacity_full": 8,
+        "rate_limited": 0,
+        "circuit_open": 0,
+        "invalid_request": 0,
+        "max_tokens_too_large": 0,
+        "request_too_large": 0,
+        "context_too_long": 0,
+        "safety_block": 0,
+        "not_ready": 0
+      },
+      "rejected_429_total": 8
+    },
+    "recent": {
+      "window_s": 60.0,
+      "event_time": "request completion (gateway monotonic clock)",
+      "completed_n": 0,
+      "ttft_ms_p50": null,
+      "ttft_ms_p99": null,
+      "first_visible_ms_p50": null,
+      "total_ms_p50": null,
+      "per_request_tokens_per_second_p50": null,
+      "aggregate_output_tokens_per_second": 0.0,
+      "note": "p99 over fewer than 100 samples is the maximum; read completed_n"
+    }
+  },
+  "metrics_after": {
+    "service": "gateway",
+    "model": "Qwen3.5-2B-Q4_K_M on llama.cpp (Fargate CPU)",
+    "config": {
+      "slots": 4,
+      "slots_per_task": 4,
+      "inference_tasks": 1,
+      "context_per_slot": 2048,
+      "max_output_tokens": 512,
+      "default_max_tokens": 256,
+      "inference_read_timeout_s": 60.0,
+      "safety_mode": "off",
+      "diagnostic_mode": "public",
+      "enable_thinking": false
+    },
+    "quota": {
+      "policy": "standard",
+      "per_label": {
+        "rpm": 30,
+        "itpm": 10000,
+        "otpm": 3000,
+        "concurrency": 4
+      },
+      "global": {
+        "rpm": 120,
+        "itpm": 15000,
+        "otpm": 0
+      },
+      "tracked_labels": 12,
+      "max_labels": 10000,
+      "evictions": 0
+    },
+    "gateway": {
+      "reservations_in_use": 0,
+      "capacity": 4,
+      "oldest_reservation_age_s": null,
+      "leases_reaped": 0,
+      "breaker": {
+        "state": "closed",
+        "threshold": 3,
+        "open_s": 10.0,
+        "consecutive_failures": 0,
+        "opens": 0,
+        "short_circuited": 0
+      }
+    },
+    "inference": {
+      "sample_age_s": 0.0,
+      "stale": false,
+      "slots_busy": 0.0,
+      "requests_deferred": 0.0,
+      "slots": [
+        {
+          "id": 0,
+          "busy": false
+        },
+        {
+          "id": 1,
+          "busy": false
+        },
+        {
+          "id": 2,
+          "busy": false
+        },
+        {
+          "id": 3,
+          "busy": false
+        }
+      ],
+      "sampled_from": "the inference task",
+      "reported_total_slots": 4,
+      "reported_ctx_per_slot": 2048,
+      "build": "b12973-59b716523",
+      "capacity_check": "ok"
+    },
+    "drained": true,
+    "counters": {
+      "admitted": 56,
+      "completed": 50,
+      "aborted": 6,
+      "blocked_output": 0,
+      "upstream_errors": 0,
+      "timeouts": 0,
+      "rejected": {
+        "capacity_full": 8,
+        "rate_limited": 0,
+        "circuit_open": 0,
+        "invalid_request": 0,
+        "max_tokens_too_large": 0,
+        "request_too_large": 0,
+        "context_too_long": 0,
+        "safety_block": 0,
+        "not_ready": 0
+      },
+      "rejected_429_total": 8
+    },
+    "recent": {
+      "window_s": 60.0,
+      "event_time": "request completion (gateway monotonic clock)",
+      "completed_n": 1,
+      "ttft_ms_p50": 195.1,
+      "ttft_ms_p99": 195.1,
+      "first_visible_ms_p50": 195.1,
+      "total_ms_p50": 78638.4,
+      "per_request_tokens_per_second_p50": 0.8,
+      "aggregate_output_tokens_per_second": 1.07,
+      "note": "p99 over fewer than 100 samples is the maximum; read completed_n"
+    }
+  }
+}

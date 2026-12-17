@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little's - live status</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a4441c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css?v=6">
+  <link rel="stylesheet" href="/static/status.css?v=6">
+</head>
+<body class="status-page">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">L</span>
+      <div>
+        <h1>Little's: live status</h1>
+        <p class="tagline" id="st-model">Loading...</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="badge" id="st-state">-</span>
+      <a class="ghost" href="/">Open the chat</a>
+      <a class="ghost" href="/metrics" target="_blank" rel="noopener">Raw JSON</a>
+    </div>
+  </header>
+
+  <main class="st-main">
+    <p class="st-sub" id="st-sub">Refreshes every 2 seconds.</p>
+
+    <section class="st-kpis" aria-label="Headline numbers">
+      <div class="st-card"><h2>Seats in use</h2><p class="st-big" id="k-seats">-</p><div class="st-dots" id="k-dots" aria-hidden="true"></div><p class="hint" id="k-seats-hint">Shared by every gateway.</p></div>
+      <div class="st-card"><h2>Model server</h2><p class="st-big" id="k-model">-</p><p class="hint" id="k-model-hint">Busy slots / queued requests.</p></div>
+      <div class="st-card"><h2>Answered, last 60 s</h2><p class="st-big" id="k-recent">-</p><p class="hint" id="k-recent-hint">First-token median.</p></div>
+      <div class="st-card"><h2>Turned away (429)</h2><p class="st-big" id="k-429">-</p><p class="hint" id="k-429-hint">Seats full / over quota.</p></div>
+    </section>
+
+    <section class="st-card st-wide" aria-label="Seats over time">
+      <h2>Seats over the last 2 minutes</h2>
+      <div class="st-history" id="h-bars" role="img" aria-label="Seats in use per refresh"></div>
+      <p class="hint"><span class="sw sw-seat"></span>seats in use &nbsp; <span class="sw sw-rej"></span>new 429s since the last refresh</p>
+    </section>
+
+    <section class="st-grid">
+      <div class="st-card">
+        <h2>Gateways (shared through Redis)</h2>
+        <table class="st-table" id="t-gw">
+          <thead><tr><th>Gateway</th><th>Answered</th><th>Refused</th><th>Last heard</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <dl class="st-dl" id="d-cluster"></dl>
+      </div>
+      <div class="st-card">
+        <h2>Circuit breaker</h2>
+        <p class="st-big" id="b-state">-</p>
+        <dl class="st-dl" id="d-breaker"></dl>
+      </div>
+      <div class="st-card">
+        <h2>Requests on this gateway</h2>
+        <dl class="st-dl" id="d-counters"></dl>
+      </div>
+      <div class="st-card">
+        <h2>Security</h2>
+        <dl class="st-dl" id="d-security"></dl>
+      </div>
+      <div class="st-card">
+        <h2>Quotas</h2>
+        <dl class="st-dl" id="d-quota"></dl>
+      </div>
+      <div class="st-card">
+        <h2>Configuration</h2>
+        <dl class="st-dl" id="d-config"></dl>
+      </div>
+    </section>
+    <p class="footnote">Numbers come from GET /metrics. The load balancer sends each refresh to either gateway; seats come from Redis and the gateway table comes from the fan-out, so both views agree. No prompts, user labels or hosts are shown.</p>
+  </main>
+  <script src="/static/status.js?v=6"></script>
+</body>
+</html>

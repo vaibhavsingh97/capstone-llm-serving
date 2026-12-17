@@ -1,0 +1,21 @@
+# AFTER: our gateway -> native llama-server, 6 concurrent, same user_id, max_tokens 300 2026-12-16T23:09:21Z
+req5 -> 429 0.002932s
+req6 -> 429 0.002199s
+-- /metrics mid-run
+gateway {'reservations_in_use': 4, 'capacity': 4, 'oldest_reservation_age_s': 1.4, 'leases_reaped': 0}
+inference busy 4.0 deferred 0.0 stale False
+rejected {'capacity_full': 2, 'rate_limited': 0, 'invalid_request': 0, 'max_tokens_too_large': 0, 'request_too_large': 0, 'context_too_long': 0, 'safety_block': 0, 'not_ready': 0}
+req1 -> 200 7.429252s
+req2 -> 200 7.482649s
+req3 -> 200 7.440552s
+req4 -> 200 7.391606s
+req1 ok  300
+req2 ok  300
+req3 ok  300
+req4 ok  300
+req5 capacity_full 1 
+req6 capacity_full 1 
+-- after drain
+drained True gateway 0 busy 0.0 deferred 0.0
+{'admitted': 6, 'completed': 6, 'aborted': 0, 'blocked_output': 0, 'upstream_errors': 0, 'timeouts': 0, 'rejected': {'capacity_full': 2, 'rate_limited': 0, 'invalid_request': 0, 'max_tokens_too_large': 0, 'request_too_large': 0, 'context_too_long': 0, 'safety_block': 0, 'not_ready': 0}, 'rejected_429_total': 2}
+{'window_s': 60.0, 'event_time': 'request completion (gateway monotonic clock)', 'completed_n': 6, 'ttft_ms_p50': 251.8, 'ttft_ms_p99': 398.3, 'first_visible_ms_p50': 251.8, 'total_ms_p50': 7389.2, 'per_request_tokens_per_second_p50': 42.6, 'aggregate_output_tokens_per_second': 22.6, 'note': 'p99 over fewer than 100 samples is the maximum; read completed_n'}

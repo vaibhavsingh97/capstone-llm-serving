@@ -1,0 +1,28 @@
+# BASELINE: unmodified Week 12 starter gateway (pristine main.py) -> native llama-server 2026-12-16T23:00:19Z
+## class TA payload
+{"text":"A load balancer is a server or network device that distributes incoming network traffic across multiple servers to ensure high availability and performance. By intelligently routing requests based on criteria like round-robin or least connections, it prevents any single server from becoming
+## 8 concurrent (no admission control): expect all 200 and deferred>0
+llamacpp:requests_processing 4
+llamacpp:requests_deferred 4
+user1 -> 200 7.169772s
+user3 -> 200 7.229727s
+user2 -> 200 7.231547s
+user4 -> 200 7.300698s
+user5 -> 200 14.194051s
+user8 -> 200 14.224907s
+user7 -> 200 14.226412s
+user6 -> 200 14.239444s
+## no output budget: max_tokens 1500 accepted
+output_tokens: 1500
+## /debug/slots is public and shows other users' request params (first slot keys)
+['id', 'id_task', 'is_processing', 'n_ctx', 'n_prompt_tokens', 'n_prompt_tokens_cache', 'n_prompt_tokens_processed', 'next_token', 'params', 'speculative']
+params keys ['adaptive_decay', 'adaptive_target', 'backend_sampling', 'chat_format', 'dry_allowed_length', 'dry_base', 'dry_multiplier', 'dry_penalty_last_n', 'dynatemp_exponent', 'dynatemp_range', 'frequency_penalty', 'generation_prompt']
+## SSE upstream error: starter sends error THEN done (bug)
+(starter on :8002 with INFERENCE_URL=http://127.0.0.1:9, nothing listening)
+data: {"type": "error", "error": "upstream", "status": 503, "detail": "inference unreachable: ConnectError"}
+
+data: {"type": "done", "output_tokens": 0, "thinking_tokens": 0, "ttft_ms": null, "total_ms": 13.7, "tokens_per_second": 0.0}
+
+[http 200]
+## same, non-stream: raw upstream detail leaks to client
+{"error":"upstream","detail":"inference unreachable: ConnectError"} [http 503]

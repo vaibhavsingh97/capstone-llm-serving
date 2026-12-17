@@ -1,0 +1,4 @@
+status page HTTP 200
+<title>Little's - live status</title>
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'
+mode redis seats 0 / 4 drained False

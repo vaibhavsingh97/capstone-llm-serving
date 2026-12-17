@@ -1,0 +1,96 @@
+{
+  "started_at": "2026-12-16T18:34:49-0500",
+  "target_kind": "public-alb",
+  "slots": 4,
+  "max_tokens": 200,
+  "repeats": 3,
+  "single": [
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 15.05013132095337,
+      "tokens": 200,
+      "ttft_ms": 169.1,
+      "tps": 13.48,
+      "total_ms": 15004.0,
+      "blocked": false,
+      "text_chars": 759,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 15.1559898853302,
+      "tokens": 200,
+      "ttft_ms": 182.7,
+      "tps": 13.43,
+      "total_ms": 15071.6,
+      "blocked": false,
+      "text_chars": 837,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 15.18405294418335,
+      "tokens": 200,
+      "ttft_ms": 188.8,
+      "tps": 13.38,
+      "total_ms": 15137.8,
+      "blocked": false,
+      "text_chars": 832,
+      "finish_reason": "length"
+    }
+  ],
+  "full": [
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 40.535378217697144,
+      "tokens": 200,
+      "ttft_ms": 183.9,
+      "tps": 4.96,
+      "total_ms": 40494.8,
+      "blocked": false,
+      "text_chars": 872,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 40.85406494140625,
+      "tokens": 200,
+      "ttft_ms": 1266.4,
+      "tps": 5.08,
+      "total_ms": 40601.0,
+      "blocked": false,
+      "text_chars": 833,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 40.85297513008118,
+      "tokens": 200,
+      "ttft_ms": 1278.2,
+      "tps": 5.08,
+      "total_ms": 40613.2,
+      "blocked": false,
+      "text_chars": 817,
+      "finish_reason": "length"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "wall": 40.85407614707947,
+      "tokens": 200,
+      "ttft_ms": 1679.9,
+      "tps": 5.13,
+      "total_ms": 40693.5,
+      "blocked": false,
+      "text_chars": 784,
+      "finish_reason": "length"
+    }
+  ],
+  "full_batch_wall_s": 40.85672211647034
+}

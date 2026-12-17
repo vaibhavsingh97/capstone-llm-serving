@@ -1,0 +1,3 @@
+# Recovery prompt after collapse 2026-12-16T23:42:33Z
+{"text":"A database connection pool is like a coffee shop with four seats: each seat represents a database connection. When a user requests a drink, the system checks if a seat is available; if not, it grabs one and returns the \"order\" to the user, preventing the user from waiting in line. Once the drink is served, the seat becomes free again for the next person.","blocked":false,"output_tokens":77,"thinking_tokens":0,"ttft_ms":752.0,"total_ms":6695.7,"tokens_per_second":12.95,"first_visible_m
+HTTP 200 in 6.814677s

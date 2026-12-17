@@ -1,0 +1,67 @@
+[
+  {
+    "file": "evidence/aws/20261217-1417-artillery/containment.json",
+    "requests": 10,
+    "responses": 10,
+    "vusers_created": 10,
+    "vusers_failed": 0,
+    "status_codes": {
+      "200": 10
+    },
+    "transport_errors": {},
+    "latency_ms_all": {
+      "min": 6064,
+      "median": 11501.8,
+      "p95": 16486.1,
+      "p99": 16486.1,
+      "max": 16564
+    },
+    "latency_ms_2xx": {
+      "min": 6064,
+      "median": 11501.8,
+      "p95": 16486.1,
+      "p99": 16486.1,
+      "max": 16564
+    },
+    "latency_ms_4xx": null,
+    "latency_ms_5xx": null,
+    "span_s": 227.5,
+    "goodput_answers_per_s": 0.044
+  },
+  {
+    "file": "evidence/aws/20261217-1417-artillery/collapse.json",
+    "requests": 16,
+    "responses": 16,
+    "vusers_created": 16,
+    "vusers_failed": 0,
+    "status_codes": {
+      "429": 8,
+      "200": 8
+    },
+    "transport_errors": {},
+    "latency_ms_all": {
+      "min": 25,
+      "median": 98.5,
+      "p95": 38189,
+      "p99": 38189,
+      "max": 38892
+    },
+    "latency_ms_2xx": {
+      "min": 13464,
+      "median": 23630.3,
+      "p95": 38189,
+      "p99": 38189,
+      "max": 38892
+    },
+    "latency_ms_4xx": {
+      "min": 25,
+      "median": 26.8,
+      "p95": 27.9,
+      "p99": 27.9,
+      "max": 99
+    },
+    "latency_ms_5xx": null,
+    "span_s": 68.5,
+    "goodput_answers_per_s": 0.1168
+  }
+]

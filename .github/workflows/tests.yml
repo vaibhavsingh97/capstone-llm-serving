@@ -1,0 +1,28 @@
+# Same commands as README "Setup": unit, gateway-contract and CDK template tests.
+# No network, no AWS credentials, no model file needed.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4   # aws-cdk-lib runs on the jsii Node runtime
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@v6
+      - name: Install
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -r services/gateway/requirements.txt \
+            -r cdk/requirements.txt -r scripts/requirements.txt pytest pytest-asyncio "fakeredis[lua]"
+      - name: Tests
+        run: .venv/bin/python -m pytest -q
+      - name: ASCII check
+        run: .venv/bin/python scripts/check_ascii.py
+      - name: No live load-balancer hostnames committed
+        run: python3 scripts/redact_hosts.py --check

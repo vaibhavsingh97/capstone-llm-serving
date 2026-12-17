@@ -1,0 +1,15 @@
+# Two gateways sharing 4 seats through Redis (local: native llama-server b12977, redis:7-alpine, gateway shared.py), 2026-12-17T18:41:38Z
+before: [('8011', 0, 4), ('8012', 0, 4)]
+during (each gateway reads the shared count): [('8011', 4, 4), ('8012', 4, 4)]
+{"req": 1, "gateway": "8011", "status": 200, "ms": 2681, "error": null, "retry_after": null}
+{"req": 2, "gateway": "8012", "status": 200, "ms": 1628, "error": null, "retry_after": null}
+{"req": 3, "gateway": "8011", "status": 200, "ms": 2215, "error": null, "retry_after": null}
+{"req": 4, "gateway": "8012", "status": 200, "ms": 1998, "error": null, "retry_after": null}
+{"req": 5, "gateway": "8011", "status": 429, "ms": 7, "error": "capacity_full", "retry_after": "20"}
+{"req": 6, "gateway": "8012", "status": 429, "ms": 7, "error": "capacity_full", "retry_after": "20"}
+{"req": 7, "gateway": "8011", "status": 429, "ms": 8, "error": "capacity_full", "retry_after": "20"}
+{"req": 8, "gateway": "8012", "status": 429, "ms": 8, "error": "capacity_full", "retry_after": "20"}
+admitted across both gateways: 4  capacity_full: 4
+after: [('8011', 0, 4), ('8012', 0, 4)]
+cluster view from 8011 {"gateway_id": "gw-2876bad1", "gateways_heard": 2, "completed_total": 4, "rejected_total": 4} fanout {"channel": "littles:outcomes", "published": 4, "received": 8, "errors": 0}
+cluster view from 8012 {"gateway_id": "gw-9bd16fba", "gateways_heard": 2, "completed_total": 4, "rejected_total": 4} fanout {"channel": "littles:outcomes", "published": 4, "received": 8, "errors": 0}

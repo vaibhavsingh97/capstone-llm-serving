@@ -1,0 +1,62 @@
+Note 1: The load balancer absorbs bursts of traffic during a regional outage, and operators confirm it in the weekly review.
+Note 2: The load balancer absorbs bursts of traffic when demand doubles at noon, and operators confirm it in the weekly review.
+Note 3: The load balancer absorbs bursts of traffic after a bad deploy, and operators confirm it in the weekly review.
+Note 4: The load balancer absorbs bursts of traffic while a replica rebuilds, and operators confirm it in the weekly review.
+Note 5: The load balancer absorbs bursts of traffic under a sustained spike, and operators confirm it in the weekly review.
+Note 6: The load balancer absorbs bursts of traffic on a quiet weekend night, and operators confirm it in the weekly review.
+Note 7: The load balancer keeps p99 latency stable during a regional outage, and operators confirm it in the weekly review.
+Note 8: The load balancer keeps p99 latency stable when demand doubles at noon, and operators confirm it in the weekly review.
+Note 9: The load balancer keeps p99 latency stable after a bad deploy, and operators confirm it in the weekly review.
+Note 10: The load balancer keeps p99 latency stable while a replica rebuilds, and operators confirm it in the weekly review.
+Note 11: The load balancer keeps p99 latency stable under a sustained spike, and operators confirm it in the weekly review.
+Note 12: The load balancer keeps p99 latency stable on a quiet weekend night, and operators confirm it in the weekly review.
+Note 13: The load balancer fails over within seconds during a regional outage, and operators confirm it in the weekly review.
+Note 14: The load balancer fails over within seconds when demand doubles at noon, and operators confirm it in the weekly review.
+Note 15: The load balancer fails over within seconds after a bad deploy, and operators confirm it in the weekly review.
+Note 16: The load balancer fails over within seconds while a replica rebuilds, and operators confirm it in the weekly review.
+Note 17: The load balancer fails over within seconds under a sustained spike, and operators confirm it in the weekly review.
+Note 18: The load balancer fails over within seconds on a quiet weekend night, and operators confirm it in the weekly review.
+Note 19: The load balancer drops work it cannot finish during a regional outage, and operators confirm it in the weekly review.
+Note 20: The load balancer drops work it cannot finish when demand doubles at noon, and operators confirm it in the weekly review.
+Note 21: The load balancer drops work it cannot finish after a bad deploy, and operators confirm it in the weekly review.
+Note 22: The load balancer drops work it cannot finish while a replica rebuilds, and operators confirm it in the weekly review.
+Note 23: The load balancer drops work it cannot finish under a sustained spike, and operators confirm it in the weekly review.
+Note 24: The load balancer drops work it cannot finish on a quiet weekend night, and operators confirm it in the weekly review.
+Note 25: The load balancer reports its depth every ten seconds during a regional outage, and operators confirm it in the weekly review.
+Note 26: The load balancer reports its depth every ten seconds when demand doubles at noon, and operators confirm it in the weekly review.
+Note 27: The load balancer reports its depth every ten seconds after a bad deploy, and operators confirm it in the weekly review.
+Note 28: The load balancer reports its depth every ten seconds while a replica rebuilds, and operators confirm it in the weekly review.
+Note 29: The load balancer reports its depth every ten seconds under a sustained spike, and operators confirm it in the weekly review.
+Note 30: The load balancer reports its depth every ten seconds on a quiet weekend night, and operators confirm it in the weekly review.
+Note 31: The load balancer protects the slowest dependency during a regional outage, and operators confirm it in the weekly review.
+Note 32: The load balancer protects the slowest dependency when demand doubles at noon, and operators confirm it in the weekly review.
+Note 33: The load balancer protects the slowest dependency after a bad deploy, and operators confirm it in the weekly review.
+Note 34: The load balancer protects the slowest dependency while a replica rebuilds, and operators confirm it in the weekly review.
+Note 35: The load balancer protects the slowest dependency under a sustained spike, and operators confirm it in the weekly review.
+Note 36: The load balancer protects the slowest dependency on a quiet weekend night, and operators confirm it in the weekly review.
+Note 37: The load balancer spreads requests across zones during a regional outage, and operators confirm it in the weekly review.
+Note 38: The load balancer spreads requests across zones when demand doubles at noon, and operators confirm it in the weekly review.
+Note 39: The load balancer spreads requests across zones after a bad deploy, and operators confirm it in the weekly review.
+Note 40: The load balancer spreads requests across zones while a replica rebuilds, and operators confirm it in the weekly review.
+Note 41: The load balancer spreads requests across zones under a sustained spike, and operators confirm it in the weekly review.
+Note 42: The load balancer spreads requests across zones on a quiet weekend night, and operators confirm it in the weekly review.
+Note 43: The load balancer sheds load before the queue grows during a regional outage, and operators confirm it in the weekly review.
+Note 44: The load balancer sheds load before the queue grows when demand doubles at noon, and operators confirm it in the weekly review.
+Note 45: The load balancer sheds load before the queue grows after a bad deploy, and operators confirm it in the weekly review.
+Note 46: The load balancer sheds load before the queue grows while a replica rebuilds, and operators confirm it in the weekly review.
+Note 47: The load balancer sheds load before the queue grows under a sustained spike, and operators confirm it in the weekly review.
+Note 48: The load balancer sheds load before the queue grows on a quiet weekend night, and operators confirm it in the weekly review.
+Note 49: The load balancer recovers after a short cool-down during a regional outage, and operators confirm it in the weekly review.
+Note 50: The load balancer recovers after a short cool-down when demand doubles at noon, and operators confirm it in the weekly review.
+Note 51: The load balancer recovers after a short cool-down after a bad deploy, and operators confirm it in the weekly review.
+Note 52: The load balancer recovers after a short cool-down while a replica rebuilds, and operators confirm it in the weekly review.
+Note 53: The load balancer recovers after a short cool-down under a sustained spike, and operators confirm it in the weekly review.
+Note 54: The load balancer recovers after a short cool-down on a quiet weekend night, and operators confirm it in the weekly review.
+Note 55: A cache layer absorbs bursts of traffic during a regional outage, and operators confirm it in the weekly review.
+Note 56: A cache layer absorbs bursts of traffic when demand doubles at noon, and operators confirm it in the weekly review.
+Note 57: A cache layer absorbs bursts of traffic after a bad deploy, and operators confirm it in the weekly review.
+Note 58: A cache layer absorbs bursts of traffic while a replica rebuilds, and operators confirm it in the weekly review.
+Note 59: A cache layer absorbs bursts of traffic under a sustained spike, and operators confirm it in the weekly review.
+Note 60: A cache layer absorbs bursts of traffic on a quiet weekend night, and operators confirm it in the weekly review.
+
+Summarize the notes above in two sentences.

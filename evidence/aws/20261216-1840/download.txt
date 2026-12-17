@@ -1,0 +1,1 @@
+2026-12-16T23:32:18.500000+00:00 fetcher/ModelFetcher/65359da5708e49b98a9dad023f0490aa {"event": "download_complete", "bytes": 1280835840, "download_seconds": 3.4, "mb_per_second": 375.4, "component":

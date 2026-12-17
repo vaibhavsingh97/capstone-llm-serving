@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little's - a small assistant that knows its limits</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a4441c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css?v=5">
+</head>
+<body>
+  <a class="skip" href="#composer-input">Skip to message box</a>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">L</span>
+      <div>
+        <h1>Little's</h1>
+        <p class="tagline">A small assistant that knows its limits</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <button class="ghost" id="history-toggle" type="button" aria-expanded="true" aria-controls="sidebar">History</button>
+      <button class="seats" id="seats" type="button" aria-expanded="false" aria-controls="seats-panel"
+              title="Live view of decode slots">
+        <span class="seat-dots" id="seat-dots" aria-hidden="true"></span>
+        <span id="seats-label">Seats: loading</span>
+      </button>
+      <button class="ghost" id="export-chat" type="button" title="Download this chat as a Markdown file" disabled>Export</button>
+      <button class="ghost" id="new-chat" type="button">New chat</button>
+    </div>
+  </header>
+
+  <section class="seats-panel" id="seats-panel" hidden aria-live="polite">
+    <div class="panel-grid">
+      <div>
+        <h2>Gateway reservations</h2>
+        <p class="big" id="p-reserved">-</p>
+        <p class="hint">What admission control enforces. A request holds one seat while it generates.</p>
+      </div>
+      <div>
+        <h2>Model activity</h2>
+        <p class="big" id="p-busy">-</p>
+        <p class="hint" id="p-busy-hint">Sampled from llama-server (busy / queued).</p>
+      </div>
+      <div>
+        <h2>Turned away</h2>
+        <p class="big" id="p-rejected">-</p>
+        <p class="hint">429s since start: seats full / over budget.</p>
+      </div>
+      <div>
+        <h2>Last 60 s</h2>
+        <p class="big" id="p-recent">-</p>
+        <p class="hint" id="p-recent-hint">Completed answers and first-token p50.</p>
+      </div>
+    </div>
+    <p class="hint panel-link"><a href="/status">Open the full live status page</a></p>
+  </section>
+
+  <div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Saved chats">
+    <button type="button" class="link side-close" id="side-close">Close</button>
+    <label class="sr-only" for="history-search">Search saved chats</label>
+    <input type="search" id="history-search" class="search" placeholder="Search chats (Ctrl or Cmd + K)" autocomplete="off" maxlength="200">
+    <ul class="history-list" id="history-list"></ul>
+    <p class="hint" id="history-empty">No saved chats yet. Your chats appear here after the first answer.</p>
+    <p class="hint side-note">Chats are saved only in this browser. Nothing is stored on the server.</p>
+    <button type="button" class="link" id="clear-history">Delete all saved chats</button>
+  </aside>
+  <div class="workspace">
+  <main id="main">
+    <div class="conversation" id="conversation" aria-live="polite" aria-busy="false">
+      <div class="welcome" id="welcome">
+        <h2>Ask something short.</h2>
+        <p>Answers stream from a 2-billion-parameter model running on four CPU cores. Only a few people can be answered at once, and this page shows you what happens when every seat is taken.</p>
+        <div class="starters" role="list">
+          <button type="button" role="listitem" class="starter">Explain a database connection pool using a four-seat coffee shop in two sentences.</button>
+          <button type="button" role="listitem" class="starter">What should the fifth customer do?</button>
+          <button type="button" role="listitem" class="starter">Why is a fast 429 better than a slow 504? Two sentences.</button>
+          <button type="button" role="listitem" class="starter">State Little's Law in one sentence with an example.</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <label class="sr-only" for="composer-input">Message</label>
+    <textarea id="composer-input" rows="1" placeholder="Message Little's" aria-describedby="composer-hint" maxlength="8000"></textarea>
+    <button type="submit" id="send" class="primary">Send</button>
+    <button type="button" id="stop" class="stop" hidden>Stop</button>
+  </form>
+  <p class="footnote"><span id="composer-hint">Enter sends, Shift+Enter adds a line.</span> <span id="model-label">Qwen3.5-2B Q4_K_M on llama.cpp. A class project, not a commercial service. Do not send private information.</span></p>
+  </div>
+  </div>
+
+  <template id="tpl-turn-user">
+    <article class="turn user"><div class="bubble"></div></article>
+  </template>
+  <template id="tpl-turn-assistant">
+    <article class="turn assistant">
+      <div class="answer"></div>
+      <div class="status" role="status"></div>
+      <div class="tools">
+        <button type="button" class="link copy">Copy</button>
+        <button type="button" class="link speak" hidden>Read aloud</button>
+        <details class="ran">
+          <summary>How this answer ran</summary>
+          <dl class="ran-grid"></dl>
+        </details>
+      </div>
+    </article>
+  </template>
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>

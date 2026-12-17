@@ -1,0 +1,13 @@
+== evidence/aws/20261217-1417-artillery/containment.json
+  requests 10 responses 10  vusers created 10 failed 0
+  status codes: {'200': 10}   transport errors: none
+  latency_ms_2xx  {'min': 6064, 'median': 11501.8, 'p95': 16486.1, 'p99': 16486.1, 'max': 16564}
+  latency_ms_all  {'min': 6064, 'median': 11501.8, 'p95': 16486.1, 'p99': 16486.1, 'max': 16564}
+  goodput: 0.044 answers/s over 227.5 s (first request to last response)
+== evidence/aws/20261217-1417-artillery/collapse.json
+  requests 16 responses 16  vusers created 16 failed 0
+  status codes: {'429': 8, '200': 8}   transport errors: none
+  latency_ms_2xx  {'min': 13464, 'median': 23630.3, 'p95': 38189, 'p99': 38189, 'max': 38892}
+  latency_ms_4xx  {'min': 25, 'median': 26.8, 'p95': 27.9, 'p99': 27.9, 'max': 99}
+  latency_ms_all  {'min': 25, 'median': 98.5, 'p95': 38189, 'p99': 38189, 'max': 38892}
+  goodput: 0.1168 answers/s over 68.5 s (first request to last response)

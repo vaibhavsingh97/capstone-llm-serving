@@ -1,0 +1,25 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Model binaries never go in Git or Docker contexts
+models/*.gguf
+*.gguf
+# Account-specific or generated
+cdk/cdk.out/
+cdk/cdk.context.json
+info7375.env
+*.env
+# Deploy logs (stack ARNs, account details) stay local
+evidence/private/
+# Built submission archive
+dist/
+# OS / editor / tooling noise
+.DS_Store
+node_modules/
+.idea/
+.vscode/
+# Presented deck with the live QR code (contains the load balancer address)
+presentation/slides-with-qr.html
+presentation/slides-with-qr.pdf

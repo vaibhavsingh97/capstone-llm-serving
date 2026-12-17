@@ -1,0 +1,11 @@
+[   0.1s] Deployed slots: 4 (from /metrics). Drained: True
+[   0.3s] Seats taken: gateway reservations 4/4
+[   0.3s] Person 5 asks -> HTTP 429 capacity_full in 3 ms, Retry-After 3
+[   2.8s] Meanwhile llama-server reports busy 4.0 queued 0.0: nothing was queued for person 5
+[   2.8s] Seat 1 presses Stop (client hangs up)...
+[   3.1s] A seat is free: gateway reservations 3/4
+[   4.3s] Person 5 retries -> HTTP 200, first words after 75 ms, total 1226 ms, terminal=done
+[  12.6s] Seat outcomes: ['stopped by client', 'done', 'done', 'done']
+[  12.6s] Drained again: True  (aborted so far: 8, capacity_full so far: 8)
+
+DEMO PASSED: refused by capacity, then served after a seat freed

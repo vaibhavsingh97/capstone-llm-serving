@@ -1,0 +1,36 @@
+Target: http://<alb-dns>  slots: 4  max_tokens: 200
+
+Warming up (first request may include model page-in)...
+Phase 1 - one request at a time:
+  requests ok / failed      : 3 / 0
+  output tokens (median)    : 200
+  TTFT ms (median)          : 182
+  tokens/s per request (med): 13.4
+  seconds per request (med) : 15.1
+
+Phase 2 - 4 requests at once (all slots busy):
+  requests ok / failed      : 4 / 0
+  output tokens (median)    : 200
+  TTFT ms (median)          : 697
+  tokens/s per request (med): 5.1
+  seconds per request (med) : 40.0
+
+Raw records written to evidence/aws/20261216-2141/measure.json
+
+Aggregate tokens/s at full load : 20.0
+Single-slot tokens/s            : 13.4
+Scaling efficiency              : 37% of perfect (4 slots x single)
+
+Little's Law with YOUR numbers (seconds per request at full load = 40.0s):
+  max sustainable arrival rate with 4 slots: 0.10 requests/s
+      arrivals/s    slots needed
+            0.10             4.0
+            0.25            10.0
+            0.50            20.0
+            1.00            40.0
+            2.00            80.0
+            5.00           200.1
+
+Caveat: 'slots needed' assumes each slot keeps the full-load speed.
+Adding slots on the same vCPUs makes every request slower, so the
+real number is higher. Re-run with a different inference_slots to see.
